@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
   "totalFiles": 38,
-  "totalBytes": 656423,
+  "totalBytes": 656483,
   "counts": {
     "core-config": 2,
     "script-opt": 7,
@@ -156,14 +156,14 @@
     {
       "path": "scripts/modernz.lua",
       "category": "vendored-upstream",
-      "bytes": 195721,
-      "sha256": "6f622f138931a0b3b019fd17fb7d85febf0d0b733948a814ab54ec1c40ed2268"
+      "bytes": 195735,
+      "sha256": "ba1e77c713c78b77dabcfea73f95fd8b1946117feffb10f2ad5c914a227cd5bd"
     },
     {
       "path": "scripts/mpv_sort_script.lua",
       "category": "vendored-upstream",
-      "bytes": 48314,
-      "sha256": "194f9b7ebacfc2f1f77afe34a4d863488e71c0bd770c7294309a6805095510ec"
+      "bytes": 48342,
+      "sha256": "3914f00345ee1b3d9067fdd79f0aedadd8cdce02bbd396c6bfa7eae43258158e"
     },
     {
       "path": "scripts/nextfile.lua",
@@ -174,8 +174,8 @@
     {
       "path": "scripts/playlistmanager.lua",
       "category": "vendored-upstream",
-      "bytes": 56201,
-      "sha256": "c54e5c9de273a7cf87d471ab89d1c5ae80625acf85e4611ee6a19fc90ba9ccbe"
+      "bytes": 56219,
+      "sha256": "0abeaf779d1f8fecd6e3cde718a2230e33f8ffc3b9f59ab6e245a1356978cfb9"
     },
     {
       "path": "scripts/store-shaders.js",

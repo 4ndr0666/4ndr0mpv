@@ -1049,12 +1049,12 @@ function OptionParser:load_options()
       end
     end
 
-    for key, value in pairs(mp.get_property_native("options/script-opts")) do
-      key = check_prefix(key)
+    for raw_key, raw_value in pairs(mp.get_property_native("options/script-opts")) do
+      local key = check_prefix(raw_key)
       if key then
         -- Handle option value, trimmed down version of the above file reading
         key = trim(key)
-        value = trim(value)
+        local value = trim(raw_value)
 
         local option = self.options[key]
         if not option then

@@ -573,8 +573,8 @@ function stripfilename(pathfile, media_title)
     for k,v in ipairs(settings.filename_replace) do
       if replace_table_has_value(ext, v['ext']) or replace_table_has_value(protocol, v['protocol']) then
         for ruleindex, indexrules in ipairs(v['rules']) do
-          for rule, override in pairs(indexrules) do
-            override = filename_replace_functions[override] or override
+          for rule, raw_override in pairs(indexrules) do
+            local override = filename_replace_functions[raw_override] or raw_override
             tmp = tmp:gsub(rule, override)
           end
         end

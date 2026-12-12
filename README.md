@@ -83,7 +83,7 @@ node tools/install.mjs --rollback ~/.config/mpv/.backups/4ndr0mpv-<timestamp>
 | `vendored-upstream` | 19 | `scripts/gallery-dl-view/main.js`, `scripts/modernz.lua`, `scripts/mpv_sort_script.lua`, `scripts/playlistmanager.lua` (+15 more) |
 | `vapoursynth-filter` | 1 | `vapoursynth/vapoursynth.vpy` |
 
-_Total compiled payloads: **38** (656,423 bytes) — verified by `dist/MANIFEST.sha256`._
+_Total compiled payloads: **38** (656,483 bytes) — verified by `dist/MANIFEST.sha256`._
 <!-- INVENTORY:END -->
 
 ## License

@@ -914,8 +914,8 @@ end
 local function ass_append_alpha(ass, alpha, modifier, inverse, anim_override)
     local ar = {}
 
-    for ai, av in ipairs(alpha) do
-        av = mult_alpha(av, modifier)
+    for ai, raw_av in ipairs(alpha) do
+        local av = mult_alpha(raw_av, modifier)
         local animpos = anim_override or state.animation
         if animpos then
             if inverse then
