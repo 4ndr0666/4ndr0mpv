@@ -10,7 +10,7 @@ const EVIDENCE_FILE = path.join(REPO_ROOT, 'evidence', 'smoke-latest.json');
 
 function runSuite(id, cmd, args, optional = false) {
   const start = Date.now();
-  const res = spawnSync(cmd, args, { cwd: REPO_ROOT, encoding: 'utf8' });
+  const res = spawnSync(cmd, args, { cwd: REPO_ROOT, encoding: 'utf8', timeout: 15000 });
   const durationMs = Date.now() - start;
 
   if (res.error && res.error.code === 'ENOENT' && optional) {
@@ -44,12 +44,15 @@ function main() {
     runSuite('js-vm', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-js-scripts.mjs')], false),
     runSuite('gemini-proposer-loopback', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-gemini-proposer.mjs')], false),
     runSuite('host-mpv-idle-boot', 'mpv', [
-      '--no-config',
       `--config-dir=${DIST_DIR}`,
-      '--idle=once',
+      '--idle=no',
+      '--keep-open=no',
+      '--force-window=no',
+      '--no-terminal',
       '--vo=null',
       '--ao=null',
       '--msg-level=all=warn',
+      'av://lavfi:color=c=black:s=16x16:d=0.1',
     ], true),
   ];
 
