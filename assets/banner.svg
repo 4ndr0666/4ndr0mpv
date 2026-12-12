@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="4ndr0MPV — 3lectric 6lass Architecture Banner">
+  <title>4NDR0MPV — Standalone Kernel-Compiled MPV Suite (3LG-UI-001)</title>
+  <defs>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111A20" />
+      <stop offset="55%" stop-color="#0D1419" />
+      <stop offset="100%" stop-color="#0A1014" />
+    </linearGradient>
+    <linearGradient id="emitterGroove" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00666B" />
+      <stop offset="18%" stop-color="#15FFFF" />
+      <stop offset="82%" stop-color="#15FFFF" />
+      <stop offset="100%" stop-color="#00666B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep recess / void (#080D11) -->
+  <rect width="1200" height="300" fill="#080D11" />
+
+  <!-- Root plate (#0D1419) with 16px chamfered outer frame & 1.5px hairline border (#26343B) -->
+  <polygon points="32,16 1168,16 1184,32 1184,268 1168,284 32,284 16,268 16,32"
+           fill="url(#plateGrad)" stroke="#26343B" stroke-width="1.5" />
+
+  <!-- Subtle top-left metal glint (#9AA7AC at low opacity) -->
+  <polyline points="32,17 1168,17" fill="none" stroke="#9AA7AC" stroke-width="1" opacity="0.22" />
+
+  <!-- Recessed inner panel (#111A20) with 10px chamfered frame -->
+  <polygon points="48,38 1152,38 1162,48 1162,252 1152,262 48,262 38,252 38,48"
+           fill="#111A20" stroke="#26343B" stroke-width="1" />
+
+  <!-- Left recessed glyph well (#080D11) with 8px chamfer -->
+  <polygon points="72,62 224,62 232,70 232,230 224,238 72,238 64,230 64,70"
+           fill="#080D11" stroke="#26343B" stroke-width="1" />
+
+  <!-- Canonical Appendix A.3 Psi Glyph (scaled 1.15x inside well) -->
+  <g transform="translate(84, 86)">
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <circle cx="64" cy="64" r="52" stroke="#15FFFF" stroke-dasharray="21.78 21.78" stroke-width="2" />
+      <circle cx="64" cy="64" r="44" stroke="#52616A" stroke-dasharray="10 10" stroke-width="1.5" opacity="0.7" />
+      <path d="M64 30 L91.3 47 L91.3 81 L64 98 L36.7 81 L36.7 47 Z" fill="#111A20" stroke="#26343B" stroke-width="1.5" />
+      <path d="M64 30 L91.3 47 L91.3 81 L64 98 L36.7 81 L36.7 47 Z" stroke="#15FFFF" stroke-width="1" opacity="0.85" />
+    </g>
+    <text x="64" y="67" text-anchor="middle" dominant-baseline="central"
+          font-family="'Cinzel Decorative', Georgia, 'Times New Roman', serif"
+          font-size="38" font-weight="700" fill="#D6E0E3">Ψ</text>
+  </g>
+
+  <!-- Vertical hardware divider (#26343B) -->
+  <line x1="264" y1="62" x2="264" y2="238" stroke="#26343B" stroke-width="1" />
+
+  <!-- Top telemetry header (JetBrains Mono micro) -->
+  <text x="296" y="84" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="11" letter-spacing="2.4" fill="#8D9AA0">3LG-UI-001 // 4NDR0NEERING-SUCKLESS // ZERO-DEP NODE ESM</text>
+
+  <!-- Brand Wordmark ONLY in Cinzel Decorative (34px) -->
+  <text x="294" y="142" font-family="'Cinzel Decorative', Georgia, 'Times New Roman', serif"
+        font-size="44" font-weight="700" letter-spacing="5" fill="#D6E0E3">4NDR0MPV</text>
+
+  <!-- Single restrained recessed active emitter groove (<5% area, #15FFFF inside #202B31 channel) -->
+  <rect x="296" y="160" width="830" height="4" fill="#202B31" />
+  <rect x="296" y="161" width="380" height="2" fill="url(#emitterGroove)" />
+
+  <!-- Structural descriptor (Orbitron / geometric sans fallback) -->
+  <text x="296" y="196" font-family="'Orbitron', 'Segoe UI', system-ui, sans-serif"
+        font-size="16" font-weight="600" letter-spacing="2" fill="#C7D1D5">STANDALONE KERNEL-COMPILED MPV CONFIGURATION &amp; SCRIPT SUITE</text>
+
+  <!-- Recessed chamfered status cells (cold inactive metal + crisp hairline cuts) -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8D9AA0">
+    <polygon points="300,214 446,214 450,218 450,236 446,240 300,240 296,236 296,218" fill="#0D1419" stroke="#26343B" stroke-width="1" />
+    <text x="310" y="231">DIST: STANDALONE</text>
+
+    <polygon points="466,214 622,214 626,218 626,236 622,240 466,240 462,236 462,218" fill="#0D1419" stroke="#26343B" stroke-width="1" />
+    <text x="476" y="231">GATES: 1–9 STRICT</text>
+
+    <polygon points="642,214 816,214 820,218 820,236 816,240 642,240 638,236 638,218" fill="#0D1419" stroke="#26343B" stroke-width="1" />
+    <text x="652" y="231">SMOKE: LUA + JS VM</text>
+
+    <polygon points="836,214 1006,214 1010,218 1010,236 1006,240 836,240 832,236 832,218" fill="#0D1419" stroke="#26343B" stroke-width="1" />
+    <text x="846" y="231" fill="#78B99A">SHA-256 VERIFIED</text>
+  </g>
+</svg>

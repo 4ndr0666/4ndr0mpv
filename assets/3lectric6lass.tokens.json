@@ -1,0 +1,74 @@
+{
+  "$schema": "https://4ndr0666.github.io/schemas/3lectric6lass.tokens.v1.json",
+  "spec": {
+    "id": "3LG-UI-001",
+    "name": "3lectric 6lass",
+    "version": "1.0",
+    "contract": "One plate. Cut geometry. Embedded light. Cold inactive states. Chamfered edges. Cinzel Decorative for the wordmark alone."
+  },
+  "color": {
+    "metal": {
+      "950": "#080D11",
+      "900": "#0D1419",
+      "850": "#111A20",
+      "800": "#172229",
+      "700": "#26343B",
+      "500": "#52616A",
+      "300": "#9AA7AC",
+      "100": "#D6E0E3"
+    },
+    "text": {
+      "primary": "#C7D1D5",
+      "secondary": "#8D9AA0",
+      "disabled": "#56636A",
+      "critical": "#D6E0E3"
+    },
+    "groove": {
+      "inactive": "#202B31"
+    },
+    "emitter": {
+      "primary": "#15FFFF",
+      "highlight": "#8FFFFF",
+      "shadow": "#00666B",
+      "maxAreaRatio": 0.05
+    },
+    "semantic": {
+      "destructive": "#E32655",
+      "warning": "#C58B43",
+      "success": "#78B99A"
+    }
+  },
+  "typography": {
+    "wordmark": {
+      "family": "Cinzel Decorative",
+      "sizePx": [26, 34],
+      "restrictedTo": ["wordmark"]
+    },
+    "display": {
+      "family": "Orbitron",
+      "sizePx": [15, 18]
+    },
+    "interface": {
+      "family": "JetBrains Mono",
+      "bodyPx": [13, 15],
+      "dataPx": [11, 13],
+      "microPx": [9, 10]
+    }
+  },
+  "chamferPx": {
+    "mainFrame": [12, 20],
+    "majorPanel": [8, 12],
+    "card": [6, 8],
+    "button": [4, 6],
+    "input": [3, 5],
+    "badge": [2, 3]
+  },
+  "glyph": {
+    "viewBox": "0 0 128 128",
+    "outerRing": { "cx": 64, "cy": 64, "r": 52, "strokeDasharray": "21.78 21.78", "strokeWidth": 2 },
+    "innerRing": { "cx": 64, "cy": 64, "r": 44, "strokeDasharray": "10 10", "strokeWidth": 1.5, "opacity": 0.7 },
+    "hexPath": "M64 30 L91.3 47 L91.3 81 L64 98 L36.7 81 L36.7 47 Z",
+    "coreSymbol": "Ψ",
+    "coreAnchor": { "x": 64, "y": 67 }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "name": "4ndr0mpv",
+  "version": "1.0.0",
+  "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
+  "totalFiles": 38,
+  "totalBytes": 656423,
+  "counts": {
+    "core-config": 2,
+    "script-opt": 7,
+    "mpv-agent": 2,
+    "first-party-script": 7,
+    "vendored-upstream": 19,
+    "vapoursynth-filter": 1
+  },
+  "upstreamPackages": [
+    {
+      "name": "modernz",
+      "repo": "https://github.com/Samillion/ModernZ",
+      "ref": "v0.3.3",
+      "license": "LGPL-2.1-or-later",
+      "entry": "scripts/modernz.lua"
+    },
+    {
+      "name": "thumbfast",
+      "repo": "https://github.com/po5/thumbfast",
+      "ref": "3b02f84d6f",
+      "license": "MPL-2.0",
+      "entry": "scripts/thumbfast.lua"
+    },
+    {
+      "name": "mpv-playlistmanager",
+      "repo": "https://github.com/jonniek/mpv-playlistmanager",
+      "ref": "2eb09e1e7a",
+      "license": "Unlicense",
+      "entry": "scripts/playlistmanager.lua"
+    },
+    {
+      "name": "mpv_sort_script",
+      "repo": "https://github.com/TheAMM/mpv_sort_script",
+      "ref": "v0.1.0",
+      "license": "MIT",
+      "entry": "scripts/mpv_sort_script.lua"
+    },
+    {
+      "name": "gallery-dl-view",
+      "repo": "https://github.com/noctuid/gallery-dl-view",
+      "ref": "master",
+      "license": "GPL-3.0-or-later",
+      "entry": "scripts/gallery-dl-view/main.js"
+    },
+    {
+      "name": "videoclip",
+      "repo": "https://github.com/Ajatt-Tools/videoclip",
+      "ref": "ae77e54014",
+      "license": "GPL-3.0-or-later",
+      "entry": "scripts/videoclip/main.lua"
+    }
+  ],
+  "files": [
+    {
+      "path": "input.conf",
+      "category": "core-config",
+      "bytes": 5898,
+      "sha256": "b6db50f7d320b4a2a870cc0426d0c574d6ac675952d47ca016e5e616142d4fa2"
+    },
+    {
+      "path": "mpv.conf",
+      "category": "core-config",
+      "bytes": 36610,
+      "sha256": "6103c41d0be51eae39e8fbe1a929bca96fc16a0971d2c017abb24ce1e90f7170"
+    },
+    {
+      "path": "script-opts/autoload.conf",
+      "category": "script-opt",
+      "bytes": 450,
+      "sha256": "8e79dc355a13b227c6bcb29b4302d83e500adb7f9bb33b2cc034fc79c3fade4c"
+    },
+    {
+      "path": "script-opts/gallery-dl-view.conf",
+      "category": "script-opt",
+      "bytes": 386,
+      "sha256": "4eb1906f32a148e16d91f05b98c5eb9bf5969b7f02317be364e33ff681009585"
+    },
+    {
+      "path": "script-opts/modernz.conf",
+      "category": "script-opt",
+      "bytes": 15346,
+      "sha256": "40128ffa6817db8a47148ea6c8b0bb5576cea9ad94bf936634eefd734992284b"
+    },
+    {
+      "path": "script-opts/mpv-agent/gemini-action-proposer.mjs",
+      "category": "mpv-agent",
+      "bytes": 10099,
+      "sha256": "f43e210a11722adbbc103915796825947678ff76af5a53fe5d45312dccfe1a5c"
+    },
+    {
+      "path": "script-opts/mpv-agent/instructions.md",
+      "category": "mpv-agent",
+      "bytes": 331,
+      "sha256": "1403e9077bba38c6bab70be8c63600162e20c7b48f1c8ec8fbe086e6aec94852"
+    },
+    {
+      "path": "script-opts/mpv_sort_script.conf",
+      "category": "script-opt",
+      "bytes": 1769,
+      "sha256": "1d85b86b97ddda7be84c82e4fc58adc54c94a6716fce3b4ccb294e1a73df9f50"
+    },
+    {
+      "path": "script-opts/playlistmanager.conf",
+      "category": "script-opt",
+      "bytes": 6314,
+      "sha256": "90caa647943cd97bd7a50136c12cec17b3adb851a3732d235da4722f51093bf3"
+    },
+    {
+      "path": "script-opts/thumbfast.conf",
+      "category": "script-opt",
+      "bytes": 259,
+      "sha256": "e72f0a2444dc958c214664f5b61a3e850f5d5ce18a34f17e8907bef7628bd7db"
+    },
+    {
+      "path": "script-opts/videoclip.conf",
+      "category": "script-opt",
+      "bytes": 738,
+      "sha256": "31e4c284ce7812d8fed5d3d4f21165cf363e67ef75c1d3ac20304cf1b4bda654"
+    },
+    {
+      "path": "scripts/desktop-ipc.lua",
+      "category": "first-party-script",
+      "bytes": 2330,
+      "sha256": "f416715394187efdec3cb67ca1f1ebb5eb3d575a6cd2c7710653e2a4a9b2a546"
+    },
+    {
+      "path": "scripts/desktop-policy.lua",
+      "category": "first-party-script",
+      "bytes": 3268,
+      "sha256": "b5b339f9e1e19e3483037e246701d0983e120e592aee3be35cf3d09df414e6a9"
+    },
+    {
+      "path": "scripts/easycrop.lua",
+      "category": "first-party-script",
+      "bytes": 7680,
+      "sha256": "711f3e43b64689bc14cdfd530c577ae790a2decfb596fece5d50b7145492a9be"
+    },
+    {
+      "path": "scripts/gallery-dl-view/main.js",
+      "category": "vendored-upstream",
+      "bytes": 152415,
+      "sha256": "f1e955e85ea2c17685353974b7284c24ac608c65a56978b0b2d8bc807885591a"
+    },
+    {
+      "path": "scripts/master_reset.lua",
+      "category": "first-party-script",
+      "bytes": 632,
+      "sha256": "7fa99e3baee434f95f2ff5ee29a8025ad03506c8c14d51e9657c4736b4c73e0c"
+    },
+    {
+      "path": "scripts/modernz.lua",
+      "category": "vendored-upstream",
+      "bytes": 195721,
+      "sha256": "6f622f138931a0b3b019fd17fb7d85febf0d0b733948a814ab54ec1c40ed2268"
+    },
+    {
+      "path": "scripts/mpv_sort_script.lua",
+      "category": "vendored-upstream",
+      "bytes": 48314,
+      "sha256": "194f9b7ebacfc2f1f77afe34a4d863488e71c0bd770c7294309a6805095510ec"
+    },
+    {
+      "path": "scripts/nextfile.lua",
+      "category": "first-party-script",
+      "bytes": 2837,
+      "sha256": "acbec213f373f56ccd84ae1c94db3e56e62ca1169cdc492504717092fa94d3f7"
+    },
+    {
+      "path": "scripts/playlistmanager.lua",
+      "category": "vendored-upstream",
+      "bytes": 56201,
+      "sha256": "c54e5c9de273a7cf87d471ab89d1c5ae80625acf85e4611ee6a19fc90ba9ccbe"
+    },
+    {
+      "path": "scripts/store-shaders.js",
+      "category": "first-party-script",
+      "bytes": 1647,
+      "sha256": "04b6e4a9131c45a363c504095329d6b1a6d1d99538acb3762670a4e9e4a3e843"
+    },
+    {
+      "path": "scripts/thumbfast.lua",
+      "category": "vendored-upstream",
+      "bytes": 32693,
+      "sha256": "6f695a6ca40e0e34be11f67d64f184be34aebd104747420b84bd6e0af7464212"
+    },
+    {
+      "path": "scripts/videoclip/main.lua",
+      "category": "vendored-upstream",
+      "bytes": 496,
+      "sha256": "e690cfb1ae0f2afa469ad28e2eb7e3c1b4bada92492c66051d454c59bfb6873e"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/config/config.lua",
+      "category": "vendored-upstream",
+      "bytes": 4912,
+      "sha256": "e792d12c6c25502d64920567502593b3f2de566bc344e10bc60ad94c8df90414"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/config/defaults.lua",
+      "category": "vendored-upstream",
+      "bytes": 2144,
+      "sha256": "3809c436d3b8b93cb5772c1b64f148998b08ca225fe6f41ff0bf481280621cb5"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/encoder/encoder.lua",
+      "category": "vendored-upstream",
+      "bytes": 6155,
+      "sha256": "e46a2fce04a9215c7f8defc3c56528507b02b9f2a08cc638b0abdcabb9a1405f"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/encoder/executables.lua",
+      "category": "vendored-upstream",
+      "bytes": 1070,
+      "sha256": "f5ed8672cce316c07ab4667ed4365c7d7a459917e0ddcf5734ac1940646fb06c"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/encoder/ffmpeg.lua",
+      "category": "vendored-upstream",
+      "bytes": 8331,
+      "sha256": "260ee312e0c6cdb93f107f684c55cfa0f4dae9abf4fb170f75a78e617838e7b1"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/encoder/mpv.lua",
+      "category": "vendored-upstream",
+      "bytes": 7555,
+      "sha256": "ae43f91a0f9ce062178294dd505a2d8270cac53da9a2d6a2f0ef8da5cfc3eeae"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/encoder/utils.lua",
+      "category": "vendored-upstream",
+      "bytes": 6093,
+      "sha256": "c919863b3491961ee2d1e3c68be36655a7a2f7224a1191338b85e05a4744884a"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/helpers.lua",
+      "category": "vendored-upstream",
+      "bytes": 7748,
+      "sha256": "f0a732f490a664278512b5f270429adaff247addcb80c6ef9cc23a53d20cf11e"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/main.lua",
+      "category": "vendored-upstream",
+      "bytes": 15118,
+      "sha256": "1b7c2dee42a41f999b596e4ebf851c0f33b6976cbde3707e2d12e4bef7c948db"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/osd_styler.lua",
+      "category": "vendored-upstream",
+      "bytes": 1905,
+      "sha256": "5d459f4242af95591d10248bbb9adc684760deecd155b0c35816ed7f53b2db8f"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/platform.lua",
+      "category": "vendored-upstream",
+      "bytes": 3222,
+      "sha256": "12013c38c488909fa2f197901ee4276754c17ed8dbf1363a509bd9a6a04050fc"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/timings_mgr.lua",
+      "category": "vendored-upstream",
+      "bytes": 522,
+      "sha256": "f159dfae9590fdc080cad6fb6499a1046df27f12aa5a6301f17a0356ffeead10"
+    },
+    {
+      "path": "scripts/videoclip/videoclip/uploader.lua",
+      "category": "vendored-upstream",
+      "bytes": 4073,
+      "sha256": "d0067021ee9c4c310515276699ea660fcfa1f0fb6c20f877b7f44fb56903a28f"
+    },
+    {
+      "path": "scripts/writeedits.js",
+      "category": "first-party-script",
+      "bytes": 3727,
+      "sha256": "bbf4f550c152536e52676e38398c00635b62dbf97b01d5b7047e166db1fd8adb"
+    },
+    {
+      "path": "vapoursynth/vapoursynth.vpy",
+      "category": "vapoursynth-filter",
+      "bytes": 1414,
+      "sha256": "fadfe7485c1efaa3c48dcc63bfbc9fc7f512309013b61305a84c74f10174f496"
+    }
+  ]
+}

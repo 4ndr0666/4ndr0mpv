@@ -1,0 +1,31 @@
+{
+  "name": "4ndr0mpv",
+  "version": "1.0.0",
+  "description": "Standalone kernel-compiled MPV configuration, hardened script suite, and 3lectric 6lass (3LG-UI-001) toolchain.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "inventory": "node tools/inventory.mjs",
+    "install:mpv": "node tools/install.mjs --apply",
+    "install:dry-run": "node tools/install.mjs --dry-run",
+    "install:check": "node tools/install.mjs --check",
+    "verify:all": "npm run build && npm run check && npm run smoke && npm run inventory"
+  },
+  "keywords": [
+    "mpv",
+    "suckless",
+    "4ndr0neering",
+    "3lectric-6lass",
+    "lua",
+    "vapoursynth",
+    "modernz"
+  ],
+  "author": "4ndr0666",
+  "license": "MIT"
+}

@@ -1,0 +1,46 @@
+{
+  "packages": [
+    {
+      "name": "modernz",
+      "repo": "https://github.com/Samillion/ModernZ",
+      "ref": "v0.3.3",
+      "license": "LGPL-2.1-or-later",
+      "entry": "scripts/modernz.lua"
+    },
+    {
+      "name": "thumbfast",
+      "repo": "https://github.com/po5/thumbfast",
+      "ref": "3b02f84d6f",
+      "license": "MPL-2.0",
+      "entry": "scripts/thumbfast.lua"
+    },
+    {
+      "name": "mpv-playlistmanager",
+      "repo": "https://github.com/jonniek/mpv-playlistmanager",
+      "ref": "2eb09e1e7a",
+      "license": "Unlicense",
+      "entry": "scripts/playlistmanager.lua"
+    },
+    {
+      "name": "mpv_sort_script",
+      "repo": "https://github.com/TheAMM/mpv_sort_script",
+      "ref": "v0.1.0",
+      "license": "MIT",
+      "entry": "scripts/mpv_sort_script.lua"
+    },
+    {
+      "name": "gallery-dl-view",
+      "repo": "https://github.com/noctuid/gallery-dl-view",
+      "ref": "master",
+      "license": "GPL-3.0-or-later",
+      "entry": "scripts/gallery-dl-view/main.js"
+    },
+    {
+      "name": "videoclip",
+      "repo": "https://github.com/Ajatt-Tools/videoclip",
+      "ref": "ae77e54014",
+      "license": "GPL-3.0-or-later",
+      "entry": "scripts/videoclip/main.lua"
+    }
+  ]
+}
