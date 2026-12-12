@@ -1,7 +1,7 @@
 {
   "schema": "4ndr0mpv.smoke-receipt.v1",
-  "timestamp": "2026-12-12T23:13:46.550Z",
-  "nodeVersion": "v18.20.4",
+  "timestamp": "2026-12-12T23:18:18.539Z",
+  "nodeVersion": "v22.11.0",
   "overall": "PASS",
   "suites": [
     {
@@ -22,7 +22,7 @@
       "id": "js-vm",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 171,
+      "durationMs": 47,
       "lines": [
         "PASS: store-shaders.js: snapshots on file-loaded and restores using POSIX colon separator",
         "PASS: writeedits.js: exports crop + rotation + ab-loop as valid JSONL and registers end-file cleanup",
@@ -33,7 +33,7 @@
       "id": "gemini-proposer-loopback",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 4326,
+      "durationMs": 110,
       "lines": [
         "PASS: curated mpv-agent.conf keys conform strictly to 16-key upstream schema",
         "PASS: fails closed when GEMINI_API_KEY is missing",
@@ -44,9 +44,10 @@
     },
     {
       "id": "host-mpv-idle-boot",
-      "status": "SKIPPED",
-      "durationMs": 3,
-      "detail": "mpv not available"
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 408,
+      "lines": []
     }
   ]
 }
