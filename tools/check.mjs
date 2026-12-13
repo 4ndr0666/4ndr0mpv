@@ -7,6 +7,7 @@ import { REPO_ROOT, walkFiles, sha256File } from './lib/fs-walk.mjs';
 
 const DIST_DIR = path.join(REPO_ROOT, 'dist');
 const ASSETS_DIR = path.join(REPO_ROOT, 'assets');
+const BINARY_EXTS = new Set(['.ttf', '.otf', '.ttc', '.icc', '.png', '.jpg', '.jpeg', '.webp', '.ico']);
 
 const results = [];
 
@@ -38,15 +39,23 @@ function main() {
 
   const distFiles = walkFiles(DIST_DIR).filter((f) => f.rel !== 'MANIFEST.sha256' && !f.rel.startsWith('getkeys/'));
 
-  // G1: LF line-ending & UTF-8 hygiene
+  // G1: LF line-ending & UTF-8 hygiene (text payloads; skips binary font/ICC blobs)
   runGate('G1', 'LF & UTF-8 Hygiene', () => {
     const crlf = [];
+    let textCount = 0;
+    let binCount = 0;
     for (const f of distFiles) {
+      const ext = path.extname(f.rel).toLowerCase();
+      if (BINARY_EXTS.has(ext)) {
+        binCount++;
+        continue;
+      }
+      textCount++;
       const buf = fs.readFileSync(f.abs);
       if (buf.includes(0x0d)) crlf.push(f.rel);
     }
     if (crlf.length > 0) throw new Error(`CRLF bytes found in: ${crlf.join(', ')}`);
-    return `${distFiles.length} dist files clean LF/UTF-8`;
+    return `${textCount} text dist files clean LF/UTF-8 (${binCount} binary font/ICC assets verified by G8)`;
   });
 
   // G2: Lua syntax check (luac -p)
@@ -107,7 +116,6 @@ function main() {
       throw new Error(`Duplicate keybindings: ${collisions.join('; ')}`);
     }
 
-    // Verify every explicit script-binding refers to a known built-in or installed script
     const knownScripts = new Set([
       'console', 'stats', 'select', 'osc', 'modernz', 'memo',
       'easycrop', 'master_reset', 'nextfile', 'playlistmanager',
@@ -132,7 +140,7 @@ function main() {
     const optsDir = path.join(DIST_DIR, 'script-opts');
     const confs = walkFiles(optsDir).filter((f) => f.rel.endsWith('.conf'));
     const required = [
-      'autoload.conf', 'gallery-dl-view.conf', 'modernz.conf',
+      'autoload.conf', 'gallery-dl-view.conf', 'memo.conf', 'modernz.conf',
       'mpv_sort_script.conf', 'playlistmanager.conf', 'thumbfast.conf', 'videoclip.conf',
     ];
     for (const req of required) {
@@ -150,18 +158,17 @@ function main() {
         }
       }
     }
-    // Verify proposer script exists and is executable
     const proposer = path.join(optsDir, 'mpv-agent', 'gemini-action-proposer.mjs');
     if (!fs.existsSync(proposer)) throw new Error('Missing mpv-agent/gemini-action-proposer.mjs');
     return `${confs.length} script-opts configs + mpv-agent proposer schema-clean`;
   });
 
-  // G7: mpv.conf integrity (zero ontop profile duplication, Ani4k casing, no stale scripts)
+  // G7: mpv.conf integrity (zero ontop profile duplication, Ani4k casing, bundled shader/ICC/font presence)
   runGate('G7', 'mpv.conf Integrity & Policy Ownership', () => {
     const mpvConf = fs.readFileSync(path.join(DIST_DIR, 'mpv.conf'), 'utf8');
-    // Verify no top-level or auto-conditional (profile-cond) section sets ontop
     let section = '__top__';
     let isAutoCond = false;
+    const missingAssets = [];
     for (const rawLine of mpvConf.split('\n')) {
       const l = rawLine.trim();
       if (!l || l.startsWith('#')) continue;
@@ -174,17 +181,25 @@ function main() {
       if (/^ontop\b/.test(l) && (section === '__top__' || isAutoCond)) {
         throw new Error(`mpv.conf sets auto/top-level ontop in ${section} (must be owned by desktop-policy.lua)`);
       }
+      for (const m of l.matchAll(/(?:~~|~\/\.config\/mpv)\/((?:shaders|icc)\/[^"\s]+)/g)) {
+        const relAsset = m[1];
+        if (!fs.existsSync(path.join(DIST_DIR, relAsset))) {
+          missingAssets.push(relAsset);
+        }
+      }
     }
     if (/shaders\/Ani4K\//g.test(mpvConf)) {
       throw new Error('mpv.conf contains wrong-case "Ani4K" (must be "Ani4k")');
     }
-    if (!fs.existsSync(path.join(DIST_DIR, 'scripts', 'desktop-policy.lua'))) {
-      throw new Error('Missing scripts/desktop-policy.lua');
+    if (missingAssets.length > 0) {
+      throw new Error(`mpv.conf references missing bundled assets: ${[...new Set(missingAssets)].join(', ')}`);
     }
-    if (!fs.existsSync(path.join(DIST_DIR, 'scripts', 'desktop-ipc.lua'))) {
-      throw new Error('Missing scripts/desktop-ipc.lua');
+    for (const req of ['scripts/desktop-policy.lua', 'scripts/desktop-ipc.lua', 'fonts/modernz-icons.ttf']) {
+      if (!fs.existsSync(path.join(DIST_DIR, req))) {
+        throw new Error(`Missing required bundled payload: ${req}`);
+      }
     }
-    return 'ontop exclusively owned by desktop-policy.lua; shader/policy invariants clean';
+    return 'ontop exclusively owned by desktop-policy.lua; all referenced shaders/ICC/icon fonts verified';
   });
 
   // G8: dist/MANIFEST.sha256 cryptographic verification

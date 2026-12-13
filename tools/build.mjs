@@ -16,6 +16,7 @@ const SRC_CONF = path.join(REPO_ROOT, 'src', 'conf');
 const SRC_SCRIPTS = path.join(REPO_ROOT, 'src', 'scripts');
 const KERNEL_DIR = path.join(REPO_ROOT, 'kernel');
 const VENDOR_SCRIPTS = path.join(REPO_ROOT, 'vendor', 'scripts');
+const VENDOR_SHADERS = path.join(REPO_ROOT, 'vendor', 'shaders');
 
 function resolveKernelFile(spec, ext) {
   const clean = spec.trim().replace(/^\/+/, '');
@@ -64,15 +65,15 @@ function compileWithKernels(srcPath) {
 }
 
 function main() {
-  // Preserve dist/getkeys if present? No, clean rebuild ensures zero stale drift.
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   ensureDir(DIST_DIR);
 
   let confCount = 0;
   let scriptCount = 0;
   let vendorCount = 0;
+  let shaderCount = 0;
 
-  // 1. Copy src/conf/* -> dist/*
+  // 1. Copy src/conf/* -> dist/* (configs, script-opts, icc/, fonts/, vapoursynth/)
   for (const file of walkFiles(SRC_CONF)) {
     const dst = path.join(DIST_DIR, file.rel);
     const mode = file.rel.endsWith('.mjs') ? 0o755 : 0o644;
@@ -98,14 +99,23 @@ function main() {
     vendorCount++;
   }
 
-  // 4. Write deterministic dist/MANIFEST.sha256
+  // 4. Copy vendor/shaders/* -> dist/shaders/*
+  if (fs.existsSync(VENDOR_SHADERS)) {
+    for (const file of walkFiles(VENDOR_SHADERS)) {
+      const dst = path.join(DIST_DIR, 'shaders', file.rel);
+      copyFileAtomic(file.abs, dst, 0o644);
+      shaderCount++;
+    }
+  }
+
+  // 5. Write deterministic dist/MANIFEST.sha256
   const distFiles = walkFiles(DIST_DIR).filter((f) => f.rel !== 'MANIFEST.sha256');
   const manifestLines = distFiles.map((f) => `${sha256File(f.abs)}  ${f.rel}`);
   writeFileAtomic(path.join(DIST_DIR, 'MANIFEST.sha256'), manifestLines.join('\n') + '\n', 0o644);
 
   console.log(
     `[BUILD] PASS — ${distFiles.length} files compiled to dist/ ` +
-    `(${confCount} conf/filter, ${scriptCount} kernel-compiled 1P scripts, ${vendorCount} vendored upstream)`
+    `(${confCount} conf/asset/filter, ${scriptCount} kernel-compiled 1P scripts, ${vendorCount} vendored scripts, ${shaderCount} shaders)`
   );
 }
 

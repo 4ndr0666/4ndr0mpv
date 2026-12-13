@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/smoke.mjs — Execute isolated Lua VM, JS VM, Gemini loopback, & optional host mpv smoke tests
+// tools/smoke.mjs — Execute isolated Lua VM, JS VM, Gemini loopback, Unix IPC, & optional host mpv smoke tests
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -43,6 +43,7 @@ function main() {
     runSuite('lua-vm', 'lua', [path.join(REPO_ROOT, 'tests', 'test-lua-scripts.lua'), DIST_DIR], false),
     runSuite('js-vm', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-js-scripts.mjs')], false),
     runSuite('gemini-proposer-loopback', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-gemini-proposer.mjs')], false),
+    runSuite('ipc-socket-roundtrip', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-ipc-roundtrip.mjs')], false),
     runSuite('host-mpv-idle-boot', 'mpv', [
       `--config-dir=${DIST_DIR}`,
       '--idle=no',

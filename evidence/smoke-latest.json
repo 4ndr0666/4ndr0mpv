@@ -1,6 +1,6 @@
 {
   "schema": "4ndr0mpv.smoke-receipt.v1",
-  "timestamp": "2026-12-12T23:18:18.539Z",
+  "timestamp": "2026-12-13T00:08:47.661Z",
   "nodeVersion": "v22.11.0",
   "overall": "PASS",
   "suites": [
@@ -8,7 +8,7 @@
       "id": "lua-vm",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 6,
+      "durationMs": 26,
       "lines": [
         "PASS: easycrop.lua: MBTN_LEFT two-corner crop, OSC hide/restore, & uncrop",
         "PASS: master_reset.lua: resets EQ, geometry, speed, crop, and AB loop",
@@ -33,7 +33,7 @@
       "id": "gemini-proposer-loopback",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 110,
+      "durationMs": 230,
       "lines": [
         "PASS: curated mpv-agent.conf keys conform strictly to 16-key upstream schema",
         "PASS: fails closed when GEMINI_API_KEY is missing",
@@ -43,10 +43,20 @@
       ]
     },
     {
+      "id": "ipc-socket-roundtrip",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1113,
+      "lines": [
+        "[PASS] ipc-protocol-loopback: Unix socket JSON-RPC framing verified",
+        "[PASS] host-mpv-ipc-roundtrip: live desktop-ipc.lua socket responded (mpv v0.42.0)"
+      ]
+    },
+    {
       "id": "host-mpv-idle-boot",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 408,
+      "durationMs": 880,
       "lines": []
     }
   ]

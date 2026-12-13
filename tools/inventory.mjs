@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/inventory.mjs — Generate inventory.json, dist/getkeys/mpv, and update README.md inventory table
+// tools/inventory.mjs — Generate inventory.json, dist/getkeys/mpv, and sync README.md payload totals
 import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, walkFiles, sha256File, writeFileAtomic } from './lib/fs-walk.mjs';
@@ -22,6 +22,9 @@ const FIRST_PARTY_SCRIPTS = new Set([
 function classify(rel) {
   if (FIRST_PARTY_SCRIPTS.has(rel)) return 'first-party-script';
   if (rel.startsWith('scripts/')) return 'vendored-upstream';
+  if (rel.startsWith('shaders/')) return 'vendored-shader';
+  if (rel.startsWith('fonts/')) return 'font-asset';
+  if (rel.startsWith('icc/')) return 'icc-profile';
   if (rel.startsWith('vapoursynth/')) return 'vapoursynth-filter';
   if (rel.startsWith('script-opts/mpv-agent/')) return 'mpv-agent';
   if (rel.startsWith('script-opts/')) return 'script-opt';
@@ -120,7 +123,7 @@ function main() {
   writeFileAtomic(INVENTORY_PATH, JSON.stringify(inventory, null, 2) + '\n', 0o644);
   writeFileAtomic(GETKEYS_OUT, buildGetkeysSheet(), 0o644);
 
-  // Sync README.md auto-generated inventory block if markers exist
+  // Sync README.md auto-generated payload summary line if markers exist
   if (fs.existsSync(README_PATH)) {
     const readme = fs.readFileSync(README_PATH, 'utf8');
     const startTag = '<!-- INVENTORY:START -->';
@@ -128,22 +131,7 @@ function main() {
     const sIdx = readme.indexOf(startTag);
     const eIdx = readme.indexOf(endTag);
     if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
-      const rows = [
-        '| Category | Count | Files |',
-        '| :--- | :---: | :--- |',
-      ];
-      const byCat = new Map();
-      for (const it of items) {
-        if (!byCat.has(it.category)) byCat.set(it.category, []);
-        byCat.get(it.category).push(it.path);
-      }
-      for (const [cat, list] of byCat.entries()) {
-        const preview = list.length <= 5
-          ? list.map((p) => `\`${p}\``).join(', ')
-          : `${list.slice(0, 4).map((p) => `\`${p}\``).join(', ')} (+${list.length - 4} more)`;
-        rows.push(`| \`${cat}\` | ${list.length} | ${preview} |`);
-      }
-      const block = `${startTag}\n${rows.join('\n')}\n\n_Total compiled payloads: **${items.length}** (${inventory.totalBytes.toLocaleString('en-US')} bytes) — verified by \`dist/MANIFEST.sha256\`._\n${endTag}`;
+      const block = `${startTag}\n_Total compiled payloads: **${items.length}** (${inventory.totalBytes.toLocaleString('en-US')} bytes) — verified by \`dist/MANIFEST.sha256\` and indexed in [\`inventory.json\`](inventory.json)._\n${endTag}`;
       const updated = readme.slice(0, sIdx) + block + readme.slice(eIdx + endTag.length);
       writeFileAtomic(README_PATH, updated, 0o644);
     }

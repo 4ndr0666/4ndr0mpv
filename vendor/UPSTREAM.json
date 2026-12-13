@@ -15,6 +15,13 @@
       "entry": "scripts/thumbfast.lua"
     },
     {
+      "name": "memo",
+      "repo": "https://github.com/po5/memo",
+      "ref": "main",
+      "license": "MIT",
+      "entry": "scripts/memo.lua"
+    },
+    {
       "name": "mpv-playlistmanager",
       "repo": "https://github.com/jonniek/mpv-playlistmanager",
       "ref": "2eb09e1e7a",

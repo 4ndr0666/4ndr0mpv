@@ -2,14 +2,17 @@
   "name": "4ndr0mpv",
   "version": "1.0.0",
   "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
-  "totalFiles": 38,
-  "totalBytes": 656483,
+  "totalFiles": 70,
+  "totalBytes": 34339758,
   "counts": {
+    "font-asset": 2,
+    "icc-profile": 4,
     "core-config": 2,
-    "script-opt": 7,
+    "script-opt": 8,
     "mpv-agent": 2,
     "first-party-script": 7,
-    "vendored-upstream": 19,
+    "vendored-upstream": 20,
+    "vendored-shader": 24,
     "vapoursynth-filter": 1
   },
   "upstreamPackages": [
@@ -26,6 +29,13 @@
       "ref": "3b02f84d6f",
       "license": "MPL-2.0",
       "entry": "scripts/thumbfast.lua"
+    },
+    {
+      "name": "memo",
+      "repo": "https://github.com/po5/memo",
+      "ref": "main",
+      "license": "MIT",
+      "entry": "scripts/memo.lua"
     },
     {
       "name": "mpv-playlistmanager",
@@ -58,6 +68,42 @@
   ],
   "files": [
     {
+      "path": "fonts/NotoSansCJK-Bold.ttc",
+      "category": "font-asset",
+      "bytes": 20050760,
+      "sha256": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb"
+    },
+    {
+      "path": "fonts/modernz-icons.ttf",
+      "category": "font-asset",
+      "bytes": 49732,
+      "sha256": "396840ac0b1568355edf86025dd4e1699bce8031922780503738e9e7a05be5bf"
+    },
+    {
+      "path": "icc/DCI-P3-D65.icc",
+      "category": "icc-profile",
+      "bytes": 604,
+      "sha256": "36ca884b8eb2ec24675b49e83d84d8eca23500c72f5060276353daf321b2dca3"
+    },
+    {
+      "path": "icc/DCI-P3-DCI.icc",
+      "category": "icc-profile",
+      "bytes": 604,
+      "sha256": "62d91cfef770182c6e0327c195cbc301d6298f04f53d2e0d71094d93d89139f6"
+    },
+    {
+      "path": "icc/ITU-RBT709ReferenceDisplay.icc",
+      "category": "icc-profile",
+      "bytes": 596,
+      "sha256": "4d10744483b3448daceacc880566b004cd90aa0ca535f651c8c88ba61646c965"
+    },
+    {
+      "path": "icc/ITU-R_BT2020(beta).icc",
+      "category": "icc-profile",
+      "bytes": 732,
+      "sha256": "2da900812a64b3e491a50b6a773899836f5fd8a715db2e8ba06fbab83429e353"
+    },
+    {
       "path": "input.conf",
       "category": "core-config",
       "bytes": 5898,
@@ -80,6 +126,12 @@
       "category": "script-opt",
       "bytes": 386,
       "sha256": "4eb1906f32a148e16d91f05b98c5eb9bf5969b7f02317be364e33ff681009585"
+    },
+    {
+      "path": "script-opts/memo.conf",
+      "category": "script-opt",
+      "bytes": 1646,
+      "sha256": "d13ddc2ce48389ccf2ece41538d3f31e7435a479f30e879b125b2182d2df1cfc"
     },
     {
       "path": "script-opts/modernz.conf",
@@ -152,6 +204,12 @@
       "category": "first-party-script",
       "bytes": 632,
       "sha256": "7fa99e3baee434f95f2ff5ee29a8025ad03506c8c14d51e9657c4736b4c73e0c"
+    },
+    {
+      "path": "scripts/memo.lua",
+      "category": "vendored-upstream",
+      "bytes": 49317,
+      "sha256": "8670f52375a8d6602d46716734e65f0189048f99d40854f95bd043be9386309e"
     },
     {
       "path": "scripts/modernz.lua",
@@ -278,6 +336,150 @@
       "category": "first-party-script",
       "bytes": 3727,
       "sha256": "bbf4f550c152536e52676e38398c00635b62dbf97b01d5b7047e166db1fd8adb"
+    },
+    {
+      "path": "shaders/Ani4k/Ani4Kv2_ArtCNN_C4F32_i2.glsl",
+      "category": "vendored-shader",
+      "bytes": 803756,
+      "sha256": "bd2aed6b1b66139e6ac2746b2d02edb72a68b92803a6b443955406083372e4fe"
+    },
+    {
+      "path": "shaders/Ani4k/AniSD_ArtCNN_C4F32_i4.glsl",
+      "category": "vendored-shader",
+      "bytes": 804202,
+      "sha256": "0e18ec138d013c1fa8c9f24823cba475dbb531918e5b5640f42874035cd49c9f"
+    },
+    {
+      "path": "shaders/Anime4K/glsl/Restore/Anime4K_Clamp_Highlights.glsl",
+      "category": "vendored-shader",
+      "bytes": 2795,
+      "sha256": "a2a9bf7fbc1d75d09660ca2e701e4d7fb0cf5457b94da47e1825032fa2b3671a"
+    },
+    {
+      "path": "shaders/Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_M.glsl",
+      "category": "vendored-shader",
+      "bytes": 36015,
+      "sha256": "71c0c2ecfd1edba74c2b35bc469d4a16b4cc1cb81ff5d055d31ad1fa2693eee0"
+    },
+    {
+      "path": "shaders/ArtCNN_C4F16.glsl",
+      "category": "vendored-shader",
+      "bytes": 212983,
+      "sha256": "1706bddf4350643b34815c1baa72d26bfebd30e1f0473cf5352507c312757dfd"
+    },
+    {
+      "path": "shaders/CfL_Prediction.glsl",
+      "category": "vendored-shader",
+      "bytes": 12501,
+      "sha256": "d5601531033d36cff00620c241cdd140825f4f361bdc8b845e0536cdf7611e1b"
+    },
+    {
+      "path": "shaders/CfL_Prediction_Lite.glsl",
+      "category": "vendored-shader",
+      "bytes": 6326,
+      "sha256": "d25f5fd15f909f46855bb464b29cfbf78d4a3f40fcd0519ac964a5c278da441a"
+    },
+    {
+      "path": "shaders/igv/FSRCNNX_x1_16-0-4-1_distort.glsl",
+      "category": "vendored-shader",
+      "bytes": 235975,
+      "sha256": "4f466f285637686cc35f0094f2ec83a201031da9da94b2f72a60577c76c6995c"
+    },
+    {
+      "path": "shaders/igv/FSRCNNX_x2_16-0-4-1.glsl",
+      "category": "vendored-shader",
+      "bytes": 246376,
+      "sha256": "953fe2b01a91f4d619f0a1f5c4ab374ada46857e6633330fac763dccb45acfc4"
+    },
+    {
+      "path": "shaders/igv/FSRCNNX_x2_8-0-4-1.glsl",
+      "category": "vendored-shader",
+      "bytes": 70707,
+      "sha256": "6a6ff0c6c24edcab498b8a407f250b9bacda8e1c964a9408b4c992b1d2ce3504"
+    },
+    {
+      "path": "shaders/igv/KrigBilateral.glsl",
+      "category": "vendored-shader",
+      "bytes": 12188,
+      "sha256": "8a4798abb77b83646fce0d71985ddfd14c9806e3be486e8fc7f5a5a8bd940cb0"
+    },
+    {
+      "path": "shaders/igv/SSimDownscaler.glsl",
+      "category": "vendored-shader",
+      "bytes": 5656,
+      "sha256": "f46f4710a162d17058b9d82ed8610588b0c04d7be07cef6bf2a8c4077828f804"
+    },
+    {
+      "path": "shaders/igv/SSimSuperRes.glsl",
+      "category": "vendored-shader",
+      "bytes": 5965,
+      "sha256": "a8b27115840c60045250411b375e0188000217258ad776eeb51724c97815460f"
+    },
+    {
+      "path": "shaders/igv/adaptive-sharpen.glsl",
+      "category": "vendored-shader",
+      "bytes": 10446,
+      "sha256": "f2d2b8091bb036f2f691acd536094ae38183dfa9f138aecdbfa8822a37161d0f"
+    },
+    {
+      "path": "shaders/nnedi3/nnedi3-nns32-win8x4.glsl",
+      "category": "vendored-shader",
+      "bytes": 61001,
+      "sha256": "0d3cc667d84199d80719a879c835b076a5655c203bc16d3053085c1fac716b79"
+    },
+    {
+      "path": "shaders/nnedi3/nnedi3-nns64-win8x4.glsl",
+      "category": "vendored-shader",
+      "bytes": 115541,
+      "sha256": "31594b219c7f86dafe3d28df129c6c18c7d5613f1c952f52bcf00af15b4ea6de"
+    },
+    {
+      "path": "shaders/other/JointBilateral.glsl",
+      "category": "vendored-shader",
+      "bytes": 7668,
+      "sha256": "9700551a9e630e18274979ceec1c67012a5b02b165c9778d9ab46fd1ecc95bd9"
+    },
+    {
+      "path": "shaders/other/PixelClipper.glsl",
+      "category": "vendored-shader",
+      "bytes": 6481,
+      "sha256": "c81cc3beca7b30f7afe886ae964737801f2d821dc2824602c00bca81e4533bfc"
+    },
+    {
+      "path": "shaders/other/colorlevels.glsl",
+      "category": "vendored-shader",
+      "bytes": 290,
+      "sha256": "6aea43b627fb536e2ef6d9c70474ad0ffdf2ebe0a98c1811368f01c0a0599dfa"
+    },
+    {
+      "path": "shaders/other/nlmeans_luma.glsl",
+      "category": "vendored-shader",
+      "bytes": 28796,
+      "sha256": "8a635ed7d15c40148cc9e40d5fa9b0a23d2f6cb6df5dea4111e1d3d283e92186"
+    },
+    {
+      "path": "shaders/ravu/ravu-lite-ar-r3.glsl",
+      "category": "vendored-shader",
+      "bytes": 127810,
+      "sha256": "cecfe945f292333f088bc14345d5e4094fa6a77d166bcfa6108c1f6e9371bccb"
+    },
+    {
+      "path": "shaders/ravu/ravu-zoom-ar-r3.glsl",
+      "category": "vendored-shader",
+      "bytes": 5236658,
+      "sha256": "eb0c3744af3615c99281a6ff74d1276a5cc7527a30a0bd54984aeb43d0cb2eea"
+    },
+    {
+      "path": "shaders/ravu-lite-ar-r4.hook",
+      "category": "vendored-shader",
+      "bytes": 242396,
+      "sha256": "e6a3af2a7572f96972b1ad51863e57fd77ff1db892d4caccfa7a074bce0e78fb"
+    },
+    {
+      "path": "shaders/ravu-zoom-ar-r3.hook",
+      "category": "vendored-shader",
+      "bytes": 5236752,
+      "sha256": "d8d75e30cd44c6b9337cd59817eb60104e7d29c02ea51997b97fac4ef7efdea9"
     },
     {
       "path": "vapoursynth/vapoursynth.vpy",
