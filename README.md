@@ -3,6 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/4ndr0666/4ndr0mpv/actions/workflows/ci.yml"><img src="https://github.com/4ndr0666/4ndr0mpv/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/4ndr0666/4ndr0mpv/actions/workflows/codeql.yml"><img src="https://github.com/4ndr0666/4ndr0mpv/actions/workflows/codeql.yml/badge.svg" alt="CodeQL" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/4ndr0666/4ndr0mpv?color=15FFFF&labelColor=0D1419" alt="License: MIT" /></a>
+  <a href="https://github.com/4ndr0666/4ndr0mpv/releases"><img src="https://img.shields.io/github/v/release/4ndr0666/4ndr0mpv?color=15FFFF&labelColor=0D1419" alt="Release" /></a>
+</p>
+
+<p align="center">
   <code>3LG-UI-001</code> · <code>4ndr0neering-suckless</code> · <code>Zero-Dep Node ESM (&gt;=18)</code> · <code>Standalone dist/</code>
 </p>
 

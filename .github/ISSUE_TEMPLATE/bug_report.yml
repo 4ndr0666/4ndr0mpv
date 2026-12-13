@@ -1,0 +1,29 @@
+name: Bug Report
+description: Report a broken gate, script error, shader/config regression, or installer issue.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps / command
+      placeholder: "npm run verify:all"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Arch Linux / Hyprland / mpv v0.42.0 / Node v22"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or gate output
+      render: shell
