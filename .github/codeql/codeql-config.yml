@@ -1,0 +1,6 @@
+name: "4ndr0MPV CodeQL Config"
+
+paths-ignore:
+  - dist
+  - vendor
+  - kernel
