@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
   "totalFiles": 70,
-  "totalBytes": 34339758,
+  "totalBytes": 34339867,
   "counts": {
     "font-asset": 2,
     "icc-profile": 4,
@@ -112,8 +112,8 @@
     {
       "path": "mpv.conf",
       "category": "core-config",
-      "bytes": 36610,
-      "sha256": "6103c41d0be51eae39e8fbe1a929bca96fc16a0971d2c017abb24ce1e90f7170"
+      "bytes": 36719,
+      "sha256": "ed601279fbf604a19b17022dd477f6ea038c6e67dca5b00f3c3eaa7a95df3a6e"
     },
     {
       "path": "script-opts/autoload.conf",

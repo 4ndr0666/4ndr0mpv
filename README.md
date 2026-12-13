@@ -130,7 +130,7 @@ Pinned in [`vendor/UPSTREAM.json`](vendor/UPSTREAM.json) and compiled cleanly in
 | [videoclip](https://github.com/Ajatt-Tools/videoclip) (`scripts/videoclip/main.lua`) | `ae77e54014` | `GPL-3.0-or-later` | Interactive video/audio clip exporter menu (`c`) for cutting segments with subtitles/audio to disk. |
 
 <!-- INVENTORY:START -->
-_Total compiled payloads: **70** (34,339,758 bytes) — verified by `dist/MANIFEST.sha256` and indexed in [`inventory.json`](inventory.json)._
+_Total compiled payloads: **70** (34,339,867 bytes) — verified by `dist/MANIFEST.sha256` and indexed in [`inventory.json`](inventory.json)._
 <!-- INVENTORY:END -->
 
 ## Keybinds
