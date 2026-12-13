@@ -88,7 +88,7 @@ function main() {
   }
 
   const distFiles = walkFiles(DIST_DIR).filter(
-    (f) => f.rel !== 'MANIFEST.sha256' && !f.rel.startsWith('getkeys/')
+    (f) => f.rel !== 'MANIFEST.sha256' && f.rel !== 'memo-history.log' && !f.rel.startsWith('getkeys/')
   );
 
   const items = distFiles.map((f) => {

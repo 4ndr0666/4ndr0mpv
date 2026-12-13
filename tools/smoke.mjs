@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // tools/smoke.mjs — Execute isolated Lua VM, JS VM, Gemini loopback, Unix IPC, & optional host mpv smoke tests
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { REPO_ROOT, writeFileAtomic } from './lib/fs-walk.mjs';
@@ -46,6 +47,7 @@ function main() {
     runSuite('ipc-socket-roundtrip', process.execPath, [path.join(REPO_ROOT, 'tests', 'test-ipc-roundtrip.mjs')], false),
     runSuite('host-mpv-idle-boot', 'mpv', [
       `--config-dir=${DIST_DIR}`,
+      `--script-opts-append=memo-history_path=${path.join(os.tmpdir(), '4ndr0mpv-smoke-memo.log')}`,
       '--idle=no',
       '--keep-open=no',
       '--force-window=no',
