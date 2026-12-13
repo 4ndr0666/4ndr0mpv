@@ -1,7 +1,6 @@
-4NDR0MPV — Keybinds (input-default-bindings=no)
-========================================================================
+# 4NDR0MPV — Keybinds (input-default-bindings=no)
 
-[PROFILES & PLAYBACK]
+# PROFILES & PLAYBACK
   t-p-h / t-p-r       HQ shader profile / reverse playback
   t-p-p / t-p-n       Playdir profile / network profile
   W / F3              Cycle aspect (16:9,4:3,2.35,auto) / shuffle
@@ -9,7 +8,7 @@
   Ctrl++ / Ctrl+-     Audio delay +100ms / -100ms
   % / Ctrl+o          Console: seek % / load file or URL
 
-[VIEW, ZOOM & FILTERS]
+# VIEW, ZOOM & FILTERS
   WHEEL_UP / DOWN     Zoom in / out (0.25 step)
   = / -               Rotate +90 / -90 deg
   Alt+Arrows          Pan video
@@ -17,14 +16,14 @@
   Alt+v / V           VapourSynth MVTools / MVTools yuv420p (4-buf)
   F10 / Shift+F10     Restore shader stack / snapshot current stack
 
-[OSC, HISTORY & PLAYLIST]
+# OSC, HISTORY & PLAYLIST
   i / Ctrl+p          Toggle ModernZ OSC / persistent progress bar
   h                   Memo watch history menu
   Shift+ENTER / F1    Playlistmanager toggle / peek while held
     (in playlist)     1:sort  2:shuffle  BS:rm  F2:load  F4:save
   BS / Shift+BS       Nextfile: prev / next media (natural sort)
 
-[SCRIPTS & MPV-AGENT]
+# SCRIPTS & MPV-AGENT
   Ctrl+a / Ctrl+2     mpv-agent panel / stop active request
   Ctrl+3 / Ctrl+4     mpv-agent: copy selection / copy transcript
   Ctrl+5 / Ctrl+ESC   mpv-agent: approve / deny action
