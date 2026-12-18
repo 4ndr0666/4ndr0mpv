@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
   "totalFiles": 70,
-  "totalBytes": 34339867,
+  "totalBytes": 34339589,
   "counts": {
     "font-asset": 2,
     "icc-profile": 4,
@@ -106,14 +106,14 @@
     {
       "path": "input.conf",
       "category": "core-config",
-      "bytes": 5898,
-      "sha256": "b6db50f7d320b4a2a870cc0426d0c574d6ac675952d47ca016e5e616142d4fa2"
+      "bytes": 5893,
+      "sha256": "1f30d74d87f754d1ca616e97ee39040c2b52e3253d383fd671f6a575200e5ed7"
     },
     {
       "path": "mpv.conf",
       "category": "core-config",
-      "bytes": 36719,
-      "sha256": "ed601279fbf604a19b17022dd477f6ea038c6e67dca5b00f3c3eaa7a95df3a6e"
+      "bytes": 36720,
+      "sha256": "fe2ffe68bb76ca23294c4358a75dca437a5dd41396d0d66c95dc6e8e497c3356"
     },
     {
       "path": "script-opts/autoload.conf",
@@ -148,8 +148,8 @@
     {
       "path": "script-opts/mpv-agent/instructions.md",
       "category": "mpv-agent",
-      "bytes": 331,
-      "sha256": "1403e9077bba38c6bab70be8c63600162e20c7b48f1c8ec8fbe086e6aec94852"
+      "bytes": 327,
+      "sha256": "2786f61b66df2c566969895b857454183059a0564842df5bf7e4673d20424622"
     },
     {
       "path": "script-opts/mpv_sort_script.conf",
@@ -160,8 +160,8 @@
     {
       "path": "script-opts/playlistmanager.conf",
       "category": "script-opt",
-      "bytes": 6314,
-      "sha256": "90caa647943cd97bd7a50136c12cec17b3adb851a3732d235da4722f51093bf3"
+      "bytes": 6320,
+      "sha256": "2341a4e17abe36f3318a663fb7bc4ff4149f0f60e217bcc2bd7130e463585ca9"
     },
     {
       "path": "script-opts/thumbfast.conf",
@@ -172,8 +172,8 @@
     {
       "path": "script-opts/videoclip.conf",
       "category": "script-opt",
-      "bytes": 738,
-      "sha256": "31e4c284ce7812d8fed5d3d4f21165cf363e67ef75c1d3ac20304cf1b4bda654"
+      "bytes": 462,
+      "sha256": "f05ed9b68811b234198ff1a8b148b4b9d7ac24a6467c316e38376947840362ef"
     },
     {
       "path": "scripts/desktop-ipc.lua",
