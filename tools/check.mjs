@@ -120,7 +120,7 @@ function main() {
       'console', 'stats', 'select', 'osc', 'modernz', 'memo',
       'easycrop', 'master_reset', 'nextfile', 'playlistmanager',
       'mpv_sort_script', 'videoclip', 'gallery_dl_view', 'gallery-dl-view',
-      'store_shaders', 'store-shaders', 'writeedits', 'mpv_agent', 'mpv-agent',
+      'store_shaders', 'store-shaders', 'writeedits', 'mpv_agent', 'mpv-agent', 'svp-cast', 'svp_cast',
     ]);
     const unknown = [];
     for (const b of bindings) {

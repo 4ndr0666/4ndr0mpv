@@ -2,8 +2,8 @@
   "name": "4ndr0mpv",
   "version": "1.0.0",
   "designSystem": "3LG-UI-001 (3lectric 6lass v1.0)",
-  "totalFiles": 70,
-  "totalBytes": 34339589,
+  "totalFiles": 71,
+  "totalBytes": 34341641,
   "counts": {
     "font-asset": 2,
     "icc-profile": 4,
@@ -11,7 +11,7 @@
     "script-opt": 8,
     "mpv-agent": 2,
     "first-party-script": 7,
-    "vendored-upstream": 20,
+    "vendored-upstream": 21,
     "vendored-shader": 24,
     "vapoursynth-filter": 1
   },
@@ -106,8 +106,8 @@
     {
       "path": "input.conf",
       "category": "core-config",
-      "bytes": 5893,
-      "sha256": "1f30d74d87f754d1ca616e97ee39040c2b52e3253d383fd671f6a575200e5ed7"
+      "bytes": 6202,
+      "sha256": "2094d938badb1ad9d21788a56c39eea0beb7d65259cd7d1295badb5ff99bb147"
     },
     {
       "path": "mpv.conf",
@@ -240,6 +240,12 @@
       "category": "first-party-script",
       "bytes": 1647,
       "sha256": "04b6e4a9131c45a363c504095329d6b1a6d1d99538acb3762670a4e9e4a3e843"
+    },
+    {
+      "path": "scripts/svp-cast.lua",
+      "category": "vendored-upstream",
+      "bytes": 1743,
+      "sha256": "fe8fb295428463066103221f692039a7a6d7c1044308c4f04e849a8bd015aca7"
     },
     {
       "path": "scripts/thumbfast.lua",
